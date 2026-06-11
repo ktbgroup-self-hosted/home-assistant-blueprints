@@ -341,7 +341,7 @@ actions:
               # If a double press happened, this run was already cancelled by the
               # restart. This gate also covers any race where it was not.
               - condition: template
-                value_template: "{{ states(helper_last_press) == press_token }}"
+                value_template: "{{ (states(helper_last_press) | float(0)) == (press_token | float) }}"
               - action: input_text.set_value
                 target:
                   entity_id: !input helper_last_press
